@@ -1,0 +1,71 @@
+/*
+    Binary Search Algorithm (Iterative)
+
+    Time Complexity:
+        - Best Case: O(1)   (element found at first mid)
+        - Worst Case: O(log n) (search space halves each step)
+        - Average Case: O(log n)
+
+    Space Complexity:
+        - O(1) (no extra memory used apart from variables)
+
+    Notes:
+        - Works only on sorted arrays.
+        - Returns the index of the key if found, else -1.
+*/
+
+#include <bits/stdc++.h>
+using namespace std;
+
+// Function to perform binary search
+int binarySearch(vector<int> arr, int n, int key) {
+    int start = 0;          // starting index
+    int end = n - 1;        // ending index
+
+    while (start <= end) {
+        // Calculate mid index safely to avoid overflow
+        int mid = start + (end - start) / 2;
+
+        // If key is found at mid
+        if (arr[mid] == key) {
+            return mid;
+        }
+        // If key is smaller, search in left half
+        else if (arr[mid] > key) {
+            end = mid - 1;
+        }
+        // If key is larger, search in right half
+        else {
+            start = mid + 1;
+        }
+    }
+
+    // Key not found
+    return -1;
+}
+
+int main() {
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    vector<int> arr(n);
+    cout << "Enter " << n << " sorted elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int key;
+    cout << "Enter key to search: ";
+    cin >> key;
+
+    int result = binarySearch(arr, n, key);
+
+    if (result != -1) {
+        cout << "Key found at index: " << result << endl;
+    } else {
+        cout << "Key not found in array." << endl;
+    }
+
+    return 0;
+}
